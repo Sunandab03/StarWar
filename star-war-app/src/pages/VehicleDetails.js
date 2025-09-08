@@ -69,7 +69,7 @@ const VehicleDetails = () => {
           {vehicles.cost_in_credits}
         </p>
          <p className="text-gray-700 mb-2">
-          <strong>Films:</strong>{' '}
+          <strong>Filmss:</strong>{' '}
           {filmTitles.length > 0 ? filmTitles.join(', ') : 'None'}
         </p>
 

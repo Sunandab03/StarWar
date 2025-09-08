@@ -48,7 +48,7 @@ function People() {
           title={people.name}
           created={people.created}
           edited={people.edited}
-          buttonText="Details"
+          buttonText="Detailss"
           url={people.url}
         />
         
