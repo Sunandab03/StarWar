@@ -5,6 +5,7 @@ on:
     branches: ["main"]
   pull_request:
     branches: ["main"]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -42,3 +43,4 @@ jobs:
         run: npm i
       - name: Run integration tests
         run: npm test
+      - run: echo "Integration test job is running"

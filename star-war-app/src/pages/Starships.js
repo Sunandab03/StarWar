@@ -36,7 +36,7 @@ function Starships() {
     if (currentPage > 1) setCurrentPage(prev => prev - 1);
   };
 
-  if (loading) return <div className="text-center mt-10">Loading.....</div>;
+  if (loading) return <div className="text-center mt-10">Loading.......</div>;
 
   return (
     <div className="flex flex-col min-h-screen pt-20">
