@@ -19,3 +19,4 @@ jobs:
         run: npm install
       - name: Run tests
         run: npm test
+      - run: echo "Integration test job is running"
