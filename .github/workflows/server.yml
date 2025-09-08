@@ -1,4 +1,4 @@
-name: Gitworkflow
+name: Node.js CI
 
 on:
   push:
@@ -10,6 +10,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: ./StarWar # 👈 applies to all run steps
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -19,11 +23,10 @@ jobs:
         with:
           node-version: 18
           cache: "npm"
+          cache-dependency-path: ./StarWar/package-lock.json # 👈 explicitly point here
 
       - name: Install dependencies
         run: npm install
-        working-directory: ./StarWar # 👈 adjust this path if package.json is deeper
 
       - name: Build project
         run: npm run build
-        working-directory: ./StarWar # 👈 same here
