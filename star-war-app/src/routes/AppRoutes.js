@@ -13,7 +13,6 @@ import StarshipDetails from '../pages/StarshipDetails';
 function AppRoutes() {
   return (
     <Routes>
-      <Route path="/"/>
       <Route path="/people" element={<People />} />
       <Route path="/people/:id" element={<PeopleDetails />} />
       <Route path="/planets" element={<Planets />} />
