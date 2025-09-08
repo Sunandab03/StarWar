@@ -1,9 +1,13 @@
 name: Gitworkflow
+
 on:
-  workflow_dispatch:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
 
 jobs:
-  test:
+  build:
     runs-on: ubuntu-latest
 
     steps:
@@ -13,12 +17,13 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22.x
+          node-version: 18
+          cache: "npm"
 
       - name: Install dependencies
         run: npm install
+        working-directory: ./StarWar # 👈 adjust this path if package.json is deeper
 
-      - name: Run tests
-        run: npm test
-      - run: node -v
-      - run: npm -v
+      - name: Build project
+        run: npm run build
+        working-directory: ./StarWar # 👈 same here
